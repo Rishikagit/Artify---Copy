@@ -1,0 +1,13 @@
+{
+  "name": "artify-workspace",
+  "private": true,
+  "workspaces": [
+    "artify"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=artify",
+    "build": "npm run build --workspace=artify",
+    "lint": "npm run lint --workspace=artify",
+    "preview": "npm run preview --workspace=artify"
+  }
+}
