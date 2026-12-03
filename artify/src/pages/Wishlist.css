@@ -1,0 +1,457 @@
+
+/* =========================
+   ARTIFY — WISHLIST PAGE — PREMIUM
+   ========================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --color-bg: #fdf3e7;
+  --color-bg-soft: #f6e4c8;
+  --color-card: #ffffff;
+
+  --color-dark: #2f1c12;
+  --color-heading: #2f1c12;
+  --color-text: #5c4433;
+  --color-text-soft: #8a715c;
+
+  --color-accent: #d98324;
+  --color-accent-dark: #b3660f;
+  --color-accent-bg: #fbe4c2;
+
+  --color-border: #ecd9ba;
+  --color-danger: #c0392b;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "Poppins", Arial, sans-serif;
+
+  --shadow-soft: 0 10px 28px rgba(47, 28, 18, 0.10);
+  --shadow-mid: 0 18px 42px rgba(47, 28, 18, 0.16);
+  --shadow-hover: 0 22px 50px rgba(47, 28, 18, 0.20);
+}
+
+
+/* =========================
+   WISHLIST PAGE
+========================= */
+
+.wishlist-page {
+  min-height: 100vh;
+  background: var(--color-bg) !important;
+  color: var(--color-text) !important;
+  font-family: var(--font-body);
+
+  padding: 70px 8% 90px;
+}
+
+
+/* =========================
+   HEADING
+========================= */
+
+.wishlist-page h1 {
+  text-align: center;
+
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 42px;
+
+  letter-spacing: -0.5px;
+
+  color: var(--color-heading) !important;
+
+  margin-bottom: 8px;
+}
+
+.wishlist-page h1::after {
+  content: "";
+
+  display: block;
+
+  width: 56px;
+  height: 3px;
+
+  background: var(--color-accent);
+
+  margin: 18px auto 50px;
+
+  border-radius: 2px;
+}
+
+
+/* =========================
+   EMPTY WISHLIST
+========================= */
+
+.empty-wishlist {
+  text-align: center;
+
+  padding: 90px 20px;
+
+  background: var(--color-card);
+
+  border-radius: 22px;
+
+  border: 1.5px dashed var(--color-border);
+
+  max-width: 560px;
+
+  margin: 0 auto;
+
+  box-shadow: var(--shadow-soft);
+}
+
+.empty-wishlist h2 {
+  font-family: var(--font-display);
+
+  color: var(--color-heading) !important;
+
+  font-size: 28px;
+  font-weight: 700;
+
+  margin-bottom: 12px;
+}
+
+.empty-wishlist p {
+  color: var(--color-text-soft) !important;
+
+  font-size: 16px;
+  font-weight: 400;
+
+  margin-bottom: 20px;
+}
+
+
+/* =========================
+   BROWSE PRODUCTS BUTTON
+========================= */
+
+.empty-wishlist .btn-dark {
+  background: var(--color-dark) !important;
+  color: #fdf3e7 !important;
+
+  border: none;
+
+  padding: 12px 28px;
+
+  border-radius: 50px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+
+  box-shadow: var(--shadow-soft);
+}
+
+.empty-wishlist .btn-dark:hover {
+  background: var(--color-accent) !important;
+  color: var(--color-dark) !important;
+
+  transform: translateY(-3px);
+
+  box-shadow: var(--shadow-mid);
+}
+
+
+/* =========================
+   WISHLIST GRID
+========================= */
+
+.wishlist-page .row {
+  max-width: 1150px;
+
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+/* =========================
+   WISHLIST CARD
+========================= */
+
+.wishlist-card {
+  background: var(--color-card) !important;
+
+  border: 1.5px solid var(--color-border) !important;
+
+  border-radius: 18px !important;
+
+  overflow: hidden;
+
+  box-shadow: var(--shadow-soft);
+
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wishlist-card:hover {
+  transform: translateY(-6px);
+
+  box-shadow: var(--shadow-hover);
+
+  border-color: var(--color-accent) !important;
+}
+
+
+/* =========================
+   PRODUCT IMAGE
+========================= */
+
+.wishlist-image {
+  width: 100%;
+  height: 250px;
+  object-fit: contain;
+  display: block;
+  background: #fdf3e7;
+  padding: 10px;
+}
+
+.wishlist-card:hover .wishlist-image {
+  transform: scale(1.04);
+}
+
+
+/* =========================
+   CARD BODY
+========================= */
+
+.wishlist-card .card-body {
+  padding: 22px;
+
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* =========================
+   CATEGORY BADGE
+========================= */
+
+.wishlist-card .badge {
+  width: fit-content;
+
+  background: var(--color-accent-bg) !important;
+
+  color: var(--color-accent-dark) !important;
+
+  font-size: 11px;
+
+  font-weight: 600;
+
+  letter-spacing: 0.5px;
+
+  text-transform: uppercase;
+
+  padding: 6px 11px;
+
+  border-radius: 20px;
+
+  margin-bottom: 12px !important;
+}
+
+
+/* =========================
+   PRODUCT NAME
+========================= */
+
+.wishlist-card .card-title {
+  font-family: var(--font-display);
+
+  font-weight: 700;
+
+  font-size: 21px;
+
+  color: var(--color-heading) !important;
+
+  margin: 0 0 10px;
+}
+
+
+/* =========================
+   PRODUCT DESCRIPTION
+========================= */
+
+.wishlist-card .card-text {
+  color: var(--color-text-soft) !important;
+
+  font-size: 13.5px;
+
+  line-height: 1.6;
+
+  margin-bottom: 16px;
+
+  min-height: 44px;
+
+  display: -webkit-box;
+
+  -webkit-line-clamp: 2;
+
+  -webkit-box-orient: vertical;
+
+  overflow: hidden;
+}
+
+
+/* =========================
+   PRODUCT PRICE
+========================= */
+
+.wishlist-card h5.mb-3 {
+  color: var(--color-accent-dark) !important;
+
+  font-family: var(--font-display);
+
+  font-size: 21px;
+
+  font-weight: 700;
+
+  margin-bottom: 18px !important;
+}
+
+
+/* =========================
+   ADD TO CART BUTTON
+========================= */
+
+.wishlist-card .btn-dark {
+  width: 100%;
+
+  background: var(--color-dark) !important;
+
+  color: #fdf3e7 !important;
+
+  border: none !important;
+
+  border-radius: 50px;
+
+  padding: 12px 16px;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+
+  box-shadow: var(--shadow-soft);
+}
+
+.wishlist-card .btn-dark:hover {
+  background: var(--color-accent) !important;
+
+  color: var(--color-dark) !important;
+
+  transform: translateY(-3px);
+
+  box-shadow: var(--shadow-mid);
+}
+
+
+/* =========================
+   REMOVE BUTTON
+========================= */
+
+.wishlist-card .btn-outline-danger {
+  width: 100%;
+
+  background: transparent;
+
+  color: var(--color-danger) !important;
+
+  border: 1.5px solid rgba(192, 57, 43, 0.35) !important;
+
+  border-radius: 50px;
+
+  padding: 11px 16px;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+.wishlist-card .btn-outline-danger:hover {
+  background: var(--color-danger) !important;
+
+  color: #ffffff !important;
+
+  border-color: var(--color-danger) !important;
+
+  transform: translateY(-2px);
+}
+
+
+/* =========================
+   CARD BUTTON SPACING
+========================= */
+
+.wishlist-card .btn {
+  letter-spacing: 0.2px;
+}
+
+
+/* =========================
+   RESPONSIVE — TABLET
+========================= */
+
+@media (max-width: 992px) {
+
+  .wishlist-page {
+    padding: 60px 5% 70px;
+  }
+
+  .wishlist-page h1 {
+    font-size: 38px;
+  }
+
+  .wishlist-image {
+    height: 230px;
+  }
+}
+
+
+/* =========================
+   RESPONSIVE — MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+  .wishlist-page {
+    padding: 40px 5% 60px;
+  }
+
+  .wishlist-page h1 {
+    font-size: 30px;
+  }
+
+  .wishlist-page h1::after {
+    margin-bottom: 35px;
+  }
+
+  .wishlist-image {
+    height: 220px;
+  }
+
+  .wishlist-card .card-body {
+    padding: 20px;
+  }
+
+  .wishlist-card .card-title {
+    font-size: 20px;
+  }
+
+  .empty-wishlist {
+    padding: 70px 20px;
+  }
+
+  .empty-wishlist h2 {
+    font-size: 25px;
+  }
+}
+

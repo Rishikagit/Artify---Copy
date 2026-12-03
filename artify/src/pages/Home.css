@@ -1,0 +1,547 @@
+
+
+/* =========================
+   ARTIFY HOME PAGE — PREMIUM v3
+   Colors forced with !important because a leftover
+   template index.css (h1,h2 { color: var(--text-h) })
+   is fighting for control, especially in dark mode.
+   ========================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --color-bg: #fdf3e7;
+  --color-bg-soft: #f6e4c8;
+  --color-card: #ffffff;
+  --color-dark: #2f1c12;
+  --color-dark-soft: #4a3020;
+  --color-heading: #2f1c12;
+  --color-text: #5c4433;
+  --color-text-soft: #8a715c;
+  --color-on-dark: #fdf3e7;
+  --color-on-dark-soft: #d9b99b;
+  --color-accent: #d98324;
+  --color-accent-dark: #b3660f;
+  --color-border: #ecd9ba;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "Poppins", Arial, sans-serif;
+  --shadow-soft: 0 10px 28px rgba(47, 28, 18, 0.12);
+  --shadow-mid: 0 18px 42px rgba(47, 28, 18, 0.18);
+  --shadow-hover: 0 26px 60px rgba(47, 28, 18, 0.24);
+}
+
+.home {
+  background: var(--color-bg) !important;
+  color: var(--color-text) !important;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+/* =========================
+   HERO SECTION
+   ========================= */
+
+.home-hero {
+  position: relative;
+  min-height: 580px;
+  padding: 90px 9%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--color-bg-soft) !important;
+  overflow: hidden;
+}
+
+.home-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--color-accent) 0.8px, transparent 0.8px);
+  background-size: 26px 26px;
+  opacity: 0.10;
+  pointer-events: none;
+}
+
+.hero-content {
+  max-width: 600px;
+  position: relative;
+  z-index: 1;
+}
+
+.home .small-title,
+.home .section-subtitle {
+  display: inline-block;
+  color: var(--color-accent-dark) !important;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 3.5px;
+  margin-bottom: 18px;
+  text-transform: uppercase;
+  position: relative;
+  padding-left: 34px;
+}
+
+.small-title::before,
+.section-subtitle::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 24px;
+  height: 2px;
+  background: var(--color-accent);
+  transform: translateY(-50%);
+}
+
+.home .hero-content h1 {
+  font-family: var(--font-display);
+  font-size: 60px;
+  font-weight: 700;
+  line-height: 1.12;
+  margin: 8px 0 24px;
+  color: var(--color-heading) !important;
+  letter-spacing: -0.5px;
+}
+
+.home .hero-content h1 span {
+  display: block;
+  color: var(--color-accent) !important;
+  font-style: italic;
+  font-weight: 600;
+}
+
+.home .hero-text {
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.8;
+  color: var(--color-text) !important;
+  max-width: 480px;
+  margin-bottom: 36px;
+}
+
+.explore-btn,
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  background: var(--color-dark) !important;
+  color: var(--color-on-dark) !important;
+  padding: 16px 34px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 14.5px;
+  letter-spacing: 0.3px;
+  box-shadow: var(--shadow-mid);
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.explore-btn:hover,
+.cta-btn:hover {
+  background: var(--color-accent) !important;
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* =========================
+   HERO ART
+   ========================= */
+
+.hero-art {
+  width: 400px;
+  height: 400px;
+  position: relative;
+  margin-right: 40px;
+  z-index: 1;
+}
+
+.art-circle {
+  position: absolute;
+  width: 330px;
+  height: 330px;
+  background: radial-gradient(circle at 32% 28%, #f0b45f, var(--color-accent) 85%);
+  border-radius: 50%;
+  top: 25px;
+  left: 30px;
+  box-shadow: inset 0 -20px 50px rgba(120, 65, 10, 0.25);
+}
+
+.hero-card {
+  position: absolute;
+  width: 225px;
+  padding: 38px 22px;
+  text-align: center;
+  background: var(--color-card) !important;
+  border-radius: 22px;
+  top: 110px;
+  left: 90px;
+  box-shadow: var(--shadow-hover);
+  transform: rotate(-6deg);
+  border: 1px solid var(--color-border);
+  transition: transform 0.4s ease;
+}
+
+.hero-card:hover {
+  transform: rotate(-2deg) translateY(-5px);
+}
+
+.hero-card span {
+  font-size: 52px;
+  display: inline-block;
+}
+
+.home .hero-card h3 {
+  font-family: var(--font-display);
+  margin: 16px 0 8px;
+  font-size: 22px;
+  color: var(--color-heading) !important;
+  font-weight: 700;
+}
+
+.home .hero-card p {
+  color: var(--color-text-soft) !important;
+  font-size: 13.5px;
+}
+
+/* =========================
+   COMMON SECTIONS
+   ========================= */
+
+.categories,
+.featured,
+.why-artify {
+  padding: 90px 8%;
+  text-align: center;
+}
+
+.home .categories h2,
+.home .why-artify h2 {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 700;
+  margin: 6px 0 50px;
+  color: var(--color-heading) !important;
+}
+
+/* =========================
+   CATEGORIES
+   ========================= */
+
+.categories {
+  background: var(--color-bg) !important;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 20px;
+}
+
+.category-card {
+  background: var(--color-card) !important;
+  padding: 34px 14px;
+  border-radius: 20px;
+  border: 1.5px solid var(--color-border);
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.category-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-mid);
+  border-color: var(--color-accent);
+}
+
+.category-icon {
+  font-size: 38px;
+  margin-bottom: 14px;
+  transition: transform 0.35s ease;
+}
+
+.category-card:hover .category-icon {
+  transform: scale(1.15) rotate(-4deg);
+}
+
+.home .category-card h3 {
+  font-family: var(--font-display);
+  margin: 8px 0;
+  color: var(--color-heading) !important;
+  font-size: 16.5px;
+  font-weight: 700;
+}
+
+.home .category-card p {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--color-text-soft) !important;
+  line-height: 1.5;
+}
+
+/* =========================
+   FEATURED PRODUCTS (dark section)
+   ========================= */
+
+.featured {
+  background: var(--color-dark) !important;
+}
+
+.home .featured .section-subtitle {
+  color: var(--color-accent) !important;
+}
+
+.featured .section-subtitle::before {
+  background: var(--color-accent);
+}
+
+.home .featured h2 {
+  color: var(--color-on-dark) !important;
+}
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+  margin-bottom: 48px;
+}
+
+.featured-card {
+  background: var(--color-dark-soft) !important;
+  border-radius: 22px;
+  overflow: hidden;
+  text-align: left;
+  border: 1px solid rgba(253, 243, 231, 0.12);
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.featured-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.35);
+}
+
+.product-placeholder {
+  height: 220px;
+  background: linear-gradient(150deg, #f0b45f, var(--color-accent));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 72px;
+  transition: transform 0.5s ease;
+}
+
+.featured-card:hover .product-placeholder {
+  transform: scale(1.06);
+}
+
+.product-info {
+  padding: 24px 22px;
+}
+
+.home .product-info h3 {
+  font-family: var(--font-display);
+  margin: 0 0 8px;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--color-on-dark) !important;
+}
+
+.home .product-info p {
+  color: var(--color-on-dark-soft) !important;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.view-btn {
+  display: inline-block;
+  text-decoration: none;
+  color: var(--color-on-dark) !important;
+  border: 2px solid var(--color-accent);
+  padding: 14px 30px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.view-btn:hover {
+  background: var(--color-accent) !important;
+  color: var(--color-dark) !important;
+  box-shadow: var(--shadow-soft);
+}
+
+/* =========================
+   WHY ARTIFY
+   ========================= */
+
+.why-artify {
+  background: var(--color-bg) !important;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 26px;
+}
+
+.why-card {
+  padding: 32px 22px;
+  background: var(--color-card) !important;
+  border-radius: 20px;
+  border: 1.5px solid var(--color-border);
+  transition: all 0.35s ease;
+}
+
+.why-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-mid);
+  border-color: var(--color-accent);
+}
+
+.why-card span {
+  font-size: 38px;
+  display: inline-block;
+}
+
+.home .why-card h3 {
+  font-family: var(--font-display);
+  margin: 16px 0 10px;
+  color: var(--color-heading) !important;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.home .why-card p {
+  color: var(--color-text-soft) !important;
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+/* =========================
+   CTA SECTION (dark)
+   ========================= */
+
+.home-cta {
+  text-align: center;
+  padding: 90px 20px;
+  background: var(--color-dark) !important;
+}
+
+.home .home-cta p {
+  font-size: 12px;
+  letter-spacing: 3.5px;
+  font-weight: 700;
+  color: var(--color-accent) !important;
+  text-transform: uppercase;
+}
+
+.home .home-cta h2 {
+  font-family: var(--font-display);
+  font-size: 38px;
+  font-weight: 700;
+  margin: 16px auto 32px;
+  max-width: 650px;
+  color: var(--color-on-dark) !important;
+}
+
+.home-cta .cta-btn {
+  background: var(--color-accent) !important;
+  color: var(--color-dark) !important;
+}
+
+.home-cta .cta-btn:hover {
+  background: #f0b45f !important;
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+
+@media (max-width: 1000px) {
+
+  .home-hero {
+    padding: 60px 6%;
+  }
+
+  .hero-content h1 {
+    font-size: 46px;
+  }
+
+  .hero-art {
+    width: 300px;
+    height: 300px;
+    margin-right: 0;
+  }
+
+  .art-circle {
+    width: 260px;
+    height: 260px;
+  }
+
+  .hero-card {
+    top: 70px;
+    left: 45px;
+  }
+
+  .category-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .featured-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .why-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+
+  .home-hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 55px 20px;
+  }
+
+  .small-title,
+  .section-subtitle {
+    padding-left: 0;
+  }
+
+  .small-title::before,
+  .section-subtitle::before {
+    display: none;
+  }
+
+  .hero-content h1 {
+    font-size: 38px;
+  }
+
+  .hero-text {
+    font-size: 15.5px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-art {
+    margin-top: 45px;
+  }
+
+  .category-grid,
+  .featured-grid,
+  .why-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .categories,
+  .featured,
+  .why-artify {
+    padding: 55px 20px;
+  }
+
+  .categories h2,
+  .featured h2,
+  .why-artify h2 {
+    font-size: 30px;
+  }
+}

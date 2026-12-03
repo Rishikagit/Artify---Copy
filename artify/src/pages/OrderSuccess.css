@@ -1,0 +1,127 @@
+/* =========================
+   ARTIFY — ORDER SUCCESS PAGE
+   (targets existing structure only — no JSX changes)
+   ========================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --color-bg: #fdf3e7;
+  --color-card: #ffffff;
+  --color-dark: #2f1c12;
+  --color-heading: #2f1c12;
+  --color-text: #5c4433;
+  --color-text-soft: #8a715c;
+  --color-accent: #d98324;
+  --color-accent-dark: #b3660f;
+  --color-accent-bg: #fbe4c2;
+  --color-border: #ecd9ba;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "Poppins", Arial, sans-serif;
+  --shadow-soft: 0 10px 28px rgba(47, 28, 18, 0.10);
+  --shadow-mid: 0 18px 42px rgba(47, 28, 18, 0.16);
+  --shadow-hover: 0 22px 50px rgba(47, 28, 18, 0.20);
+}
+
+/* Scope: outer wrapper is div.container.text-center.py-5 */
+
+.container.text-center.py-5 {
+  max-width: 560px;
+  background: var(--color-card) !important;
+  color: var(--color-text) !important;
+  font-family: var(--font-body);
+  margin: 90px auto !important;
+  padding: 60px 45px !important;
+  border-radius: 22px;
+  border: 1.5px solid var(--color-border);
+  box-shadow: var(--shadow-mid);
+  position: relative;
+  overflow: hidden;
+}
+
+.container.text-center.py-5::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--color-accent) 0.8px, transparent 0.8px);
+  background-size: 26px 26px;
+  opacity: 0.06;
+  pointer-events: none;
+}
+
+.container.text-center.py-5 h1 {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 30px;
+  letter-spacing: -0.3px;
+  color: var(--color-heading) !important;
+  margin-bottom: 6px;
+}
+
+.container.text-center.py-5 h1::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 3px;
+  background: var(--color-accent);
+  margin: 18px auto 0;
+  border-radius: 2px;
+}
+
+.container.text-center.py-5 p.mt-3 {
+  position: relative;
+  z-index: 1;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--color-heading) !important;
+  margin-top: 26px !important;
+  margin-bottom: 4px !important;
+}
+
+.container.text-center.py-5 p:not(.mt-3) {
+  position: relative;
+  z-index: 1;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--color-text-soft) !important;
+}
+
+.container.text-center.py-5 button.btn-dark.mt-3 {
+  position: relative;
+  z-index: 1;
+  background: var(--color-dark) !important;
+  color: #fdf3e7 !important;
+  border: none !important;
+  padding: 14px 34px !important;
+  border-radius: 50px !important;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.3px;
+  margin-top: 32px !important;
+  box-shadow: var(--shadow-soft);
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.container.text-center.py-5 button.btn-dark.mt-3:hover {
+  background: var(--color-accent) !important;
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+
+@media (max-width: 600px) {
+
+  .container.text-center.py-5 {
+    margin: 40px 5% !important;
+    padding: 45px 26px !important;
+  }
+
+  .container.text-center.py-5 h1 {
+    font-size: 24px;
+  }
+}

@@ -1,0 +1,136 @@
+/* AdminSection.css — Light Premium */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+.admin-section-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 60px 20px;
+  background: #f4f2ee;
+  font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+.admin-section-card {
+  width: 100%;
+  max-width: 680px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.04),
+    0 20px 40px rgba(0, 0, 0, 0.06);
+  padding: 44px 40px;
+  text-align: center;
+}
+
+.admin-section-icon {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+.admin-section-card h1 {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #b45309;
+  margin-bottom: 10px;
+}
+
+.admin-section-card > p {
+  color: #6b7280;
+  font-size: 15px;
+  margin-bottom: 32px;
+}
+
+/* Users list */
+.admin-users-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: left;
+  margin-bottom: 32px;
+}
+
+.admin-users-list > p {
+  text-align: center;
+  color: #9ca3af;
+  font-style: italic;
+}
+
+.admin-user-card {
+  background: #fafafa;
+  border: 1px solid #ececec;
+  border-radius: 14px;
+  padding: 18px 24px;
+  transition: all 0.2s ease;
+}
+
+.admin-user-card:hover {
+  border-color: #d6d3f0;
+  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.08);
+  transform: translateY(-2px);
+}
+
+.admin-user-card h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 8px;
+}
+
+.admin-user-card p {
+  font-size: 14px;
+  color: #4b5563;
+  margin: 3px 0;
+}
+
+.admin-user-card strong {
+  color: #1f2937;
+  font-weight: 600;
+}
+
+/* Role badge style (optional upgrade) */
+.admin-user-card p:last-child strong + * {
+  display: inline-block;
+}
+
+/* Actions */
+.admin-section-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.back-btn {
+  background: linear-gradient(135deg, #6366f1, #818cf8);
+  color: #fff;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(99, 102, 241, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.back-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(99, 102, 241, 0.4);
+}
+
+.back-btn:active {
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .admin-section-card {
+    padding: 30px 20px;
+  }
+
+  .admin-section-card h1 {
+    font-size: 24px;
+  }
+}

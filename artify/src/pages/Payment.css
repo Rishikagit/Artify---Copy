@@ -1,0 +1,160 @@
+/* =========================
+   ARTIFY — PAYMENT PAGE
+   (targets existing structure only — no JSX changes)
+   ========================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --color-bg: #fdf3e7;
+  --color-card: #ffffff;
+  --color-dark: #2f1c12;
+  --color-heading: #2f1c12;
+  --color-text: #5c4433;
+  --color-text-soft: #8a715c;
+  --color-accent: #d98324;
+  --color-accent-dark: #b3660f;
+  --color-accent-bg: #fbe4c2;
+  --color-border: #ecd9ba;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "Poppins", Arial, sans-serif;
+  --shadow-soft: 0 10px 28px rgba(47, 28, 18, 0.10);
+  --shadow-mid: 0 18px 42px rgba(47, 28, 18, 0.16);
+  --shadow-hover: 0 22px 50px rgba(47, 28, 18, 0.20);
+}
+
+/* Scope: the payment page's outer wrapper is div.container.py-5 */
+
+.container.py-5 {
+  max-width: 560px;
+  background: var(--color-card) !important;
+  color: var(--color-text) !important;
+  font-family: var(--font-body);
+  margin: 70px auto !important;
+  padding: 50px 45px !important;
+  border-radius: 22px;
+  border: 1.5px solid var(--color-border);
+  box-shadow: var(--shadow-mid);
+}
+
+.container.py-5 h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 34px;
+  letter-spacing: -0.5px;
+  color: var(--color-heading) !important;
+  margin-bottom: 6px;
+}
+
+.container.py-5 h1::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 3px;
+  background: var(--color-accent);
+  margin-top: 16px;
+  border-radius: 2px;
+}
+
+/* Total amount line */
+
+.container.py-5 h3.mt-3 {
+  background: var(--color-accent-bg);
+  color: var(--color-accent-dark) !important;
+  font-weight: 700;
+  font-size: 18px !important;
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 12px;
+  margin-top: 22px !important;
+}
+
+/* Payment methods block */
+
+.container.py-5 .mt-4 h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--color-heading) !important;
+  margin-bottom: 18px;
+}
+
+/* Each radio row (div.mb-2) */
+
+.container.py-5 .mb-2 {
+  display: flex !important;
+  align-items: center;
+  gap: 4px;
+  background: var(--color-bg);
+  border: 1.5px solid var(--color-border);
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 12px !important;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.container.py-5 .mb-2:hover {
+  border-color: var(--color-accent);
+  background: var(--color-accent-bg);
+}
+
+.container.py-5 .mb-2:has(input:checked) {
+  border-color: var(--color-accent);
+  background: var(--color-accent-bg);
+  box-shadow: 0 0 0 1px var(--color-accent);
+}
+
+.container.py-5 .mb-2 input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-accent-dark);
+  cursor: pointer;
+}
+
+.container.py-5 .mb-2 label.ms-2 {
+  color: var(--color-text) !important;
+  font-size: 15.5px;
+  font-weight: 500;
+  cursor: pointer;
+  width: 100%;
+  margin: 0 !important;
+}
+
+/* Pay Now button */
+
+.container.py-5 button.btn-dark.mt-4 {
+  width: 100%;
+  background: var(--color-dark) !important;
+  color: #fdf3e7 !important;
+  border: none !important;
+  padding: 15px !important;
+  border-radius: 50px !important;
+  font-weight: 700;
+  font-size: 15.5px;
+  letter-spacing: 0.3px;
+  box-shadow: var(--shadow-soft);
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.container.py-5 button.btn-dark.mt-4:hover {
+  background: var(--color-accent) !important;
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+
+@media (max-width: 600px) {
+
+  .container.py-5 {
+    margin: 30px 5% !important;
+    padding: 34px 26px !important;
+  }
+
+  .container.py-5 h1 {
+    font-size: 27px;
+  }
+}

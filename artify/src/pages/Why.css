@@ -1,0 +1,246 @@
+/* =========================
+   ARTIFY — WHY PAGE — PREMIUM
+   Same palette as Home: Cream + Deep Coffee + Amber Gold
+   ========================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --color-bg: #fdf3e7;
+  --color-bg-soft: #f6e4c8;
+  --color-card: #ffffff;
+  --color-dark: #2f1c12;
+  --color-dark-soft: #4a3020;
+  --color-heading: #2f1c12;
+  --color-text: #5c4433;
+  --color-text-soft: #8a715c;
+  --color-on-dark: #fdf3e7;
+  --color-on-dark-soft: #d9b99b;
+  --color-accent: #d98324;
+  --color-accent-dark: #b3660f;
+  --color-border: #ecd9ba;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "Poppins", Arial, sans-serif;
+  --shadow-soft: 0 10px 28px rgba(47, 28, 18, 0.12);
+  --shadow-mid: 0 18px 42px rgba(47, 28, 18, 0.18);
+  --shadow-hover: 0 26px 60px rgba(47, 28, 18, 0.24);
+}
+
+.why-page {
+  background-color: var(--color-bg) !important;
+  color: var(--color-text) !important;
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+/* =========================
+   HERO
+   ========================= */
+
+.why-page .why-hero {
+  text-align: center;
+  padding: 100px 20px;
+  background-color: var(--color-bg-soft) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.why-page .why-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--color-accent) 0.8px, transparent 0.8px);
+  background-size: 26px 26px;
+  opacity: 0.10;
+  pointer-events: none;
+}
+
+.why-page .why-hero h1 {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 52px;
+  letter-spacing: -0.5px;
+  margin-bottom: 22px;
+  color: var(--color-heading) !important;
+}
+
+.why-page .why-hero p {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+  margin: auto;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.8;
+  color: var(--color-text) !important;
+}
+
+/* =========================
+   COMMON SECTION
+   ========================= */
+
+.why-page .why-section {
+  max-width: 1000px;
+  margin: auto;
+  padding: 70px 25px;
+  text-align: center;
+}
+
+.why-page .why-section h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 34px;
+  margin-bottom: 22px;
+  color: var(--color-heading) !important;
+}
+
+.why-page .why-section > p {
+  max-width: 800px;
+  margin: auto;
+  line-height: 1.85;
+  color: var(--color-text) !important;
+  font-size: 16.5px;
+  font-weight: 400;
+}
+
+/* =========================
+   CARDS
+   ========================= */
+
+.why-page .why-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 26px;
+  margin-top: 40px;
+}
+
+.why-page .why-card {
+  background-color: var(--color-card) !important;
+  padding: 34px 30px;
+  border-radius: 18px;
+  text-align: left;
+  border: 1.5px solid var(--color-border);
+  box-shadow: var(--shadow-soft);
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.why-page .why-card:hover {
+  transform: translateY(-7px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--color-accent);
+}
+
+.why-page .why-card h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 19px;
+  margin-bottom: 14px;
+  color: var(--color-heading) !important;
+}
+
+.why-page .why-card p {
+  color: var(--color-text-soft) !important;
+  line-height: 1.7;
+  font-size: 14.5px;
+  font-weight: 400;
+}
+
+/* =========================
+   MISSION (accent beige band)
+   ========================= */
+
+.why-page .mission {
+  background-color: var(--color-bg-soft) !important;
+  max-width: none;
+}
+
+.why-page .mission h2::after,
+.why-page .vision h2::after {
+  content: "";
+  display: block;
+  width: 50px;
+  height: 3px;
+  background: var(--color-accent);
+  margin: 14px auto 0;
+  border-radius: 2px;
+}
+
+.why-page .mission p,
+.why-page .vision p {
+  max-width: 750px;
+}
+
+/* =========================
+   VISION
+   ========================= */
+
+.why-page .vision {
+  max-width: 1000px;
+}
+
+/* =========================
+   ENDING (dark surface -> light text)
+   ========================= */
+
+.why-page .why-ending {
+  text-align: center;
+  padding: 90px 20px;
+  background-color: var(--color-dark) !important;
+  color: var(--color-on-dark) !important;
+}
+
+.why-page .why-ending h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 34px;
+  margin-bottom: 18px;
+  color: var(--color-on-dark) !important;
+}
+
+.why-page .why-ending p {
+  font-size: 17px;
+  font-weight: 400;
+  margin-bottom: 22px;
+  color: var(--color-on-dark-soft) !important;
+}
+
+.why-page .why-ending h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-style: italic;
+  font-size: 24px;
+  color: var(--color-accent) !important;
+}
+
+/* =========================
+   MOBILE
+   ========================= */
+
+@media (max-width: 768px) {
+
+  .why-page .why-hero {
+    padding: 70px 20px;
+  }
+
+  .why-page .why-hero h1 {
+    font-size: 36px;
+  }
+
+  .why-page .why-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .why-page .why-section {
+    padding: 55px 20px;
+  }
+
+  .why-page .why-section h2 {
+    font-size: 27px;
+  }
+
+  .why-page .why-ending {
+    padding: 65px 20px;
+  }
+}

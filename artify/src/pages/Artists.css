@@ -1,0 +1,171 @@
+/* =========================
+   ARTIFY — ARTISTS PAGE — PREMIUM
+   ========================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --color-bg: #fdf3e7;
+  --color-bg-soft: #f6e4c8;
+  --color-card: #ffffff;
+  --color-dark: #2f1c12;
+  --color-heading: #2f1c12;
+  --color-text: #5c4433;
+  --color-text-soft: #8a715c;
+  --color-accent: #d98324;
+  --color-accent-dark: #b3660f;
+  --color-accent-bg: #fbe4c2;
+  --color-border: #ecd9ba;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "Poppins", Arial, sans-serif;
+  --shadow-soft: 0 10px 28px rgba(47, 28, 18, 0.12);
+  --shadow-mid: 0 18px 42px rgba(47, 28, 18, 0.18);
+  --shadow-hover: 0 26px 60px rgba(47, 28, 18, 0.24);
+}
+
+.artists-page {
+  padding: 90px 8% 100px;
+  text-align: center;
+  background-color: var(--color-bg) !important;
+  color: var(--color-text) !important;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  position: relative;
+  overflow: hidden;
+}
+
+.artists-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--color-accent) 0.8px, transparent 0.8px);
+  background-size: 26px 26px;
+  opacity: 0.06;
+  pointer-events: none;
+}
+
+.artists-page h1 {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 48px;
+  letter-spacing: -0.5px;
+  margin-bottom: 14px;
+  color: var(--color-heading) !important;
+}
+
+.artists-page .intro {
+  position: relative;
+  z-index: 1;
+  font-size: 17.5px;
+  font-weight: 400;
+  color: var(--color-text) !important;
+  max-width: 620px;
+  margin: 0 auto 60px;
+  line-height: 1.8;
+}
+
+.artists-page h2 {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 30px;
+  color: var(--color-heading) !important;
+  margin-bottom: 8px;
+  display: inline-block;
+}
+
+.artists-page h2::after {
+  content: "";
+  display: block;
+  width: 52px;
+  height: 3px;
+  background: var(--color-accent);
+  margin: 16px auto 40px;
+  border-radius: 2px;
+}
+
+.artists-container {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.artist-card {
+  width: 280px;
+  background-color: var(--color-card) !important;
+  padding: 28px 24px 30px;
+  border-radius: 20px;
+  border: 1.5px solid var(--color-border);
+  box-shadow: var(--shadow-soft);
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.artist-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--color-accent);
+}
+
+.artist-card img {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 20px;
+  border: 4px solid var(--color-accent-bg);
+  transition: border-color 0.35s ease;
+}
+
+.artist-card:hover img {
+  border-color: var(--color-accent);
+}
+
+.artist-card h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 21px;
+  color: var(--color-heading) !important;
+  margin: 10px 0 6px;
+}
+
+.artist-card p {
+  color: var(--color-text-soft) !important;
+  font-size: 14.5px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+/* =========================
+   MOBILE
+   ========================= */
+
+@media (max-width: 768px) {
+
+  .artists-page {
+    padding: 65px 6% 80px;
+  }
+
+  .artists-page h1 {
+    font-size: 34px;
+  }
+
+  .artists-page .intro {
+    font-size: 15.5px;
+    margin-bottom: 45px;
+  }
+
+  .artists-page h2 {
+    font-size: 25px;
+  }
+
+  .artist-card {
+    width: 100%;
+    max-width: 320px;
+  }
+}

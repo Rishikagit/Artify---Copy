@@ -1,0 +1,115 @@
+/* =========================
+   ARTIFY NAVBAR
+========================= */
+
+.artify-navbar {
+  background: #2d211b !important;
+  padding: 14px 35px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* LOGO */
+
+.artify-navbar .navbar-brand {
+  color: #f8eee5 !important;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  transition: 0.2s;
+}
+
+.artify-navbar .navbar-brand:hover {
+  color: #d9b99b !important;
+  transform: translateY(-1px);
+}
+
+
+/* NAV LINKS */
+
+.artify-navbar .nav-link {
+  color: #e8ddd5 !important;
+  font-size: 15px;
+  font-weight: 500;
+  margin: 0 4px;
+  padding: 8px 13px !important;
+  border-radius: 8px;
+  transition: 0.2s;
+}
+
+.artify-navbar .nav-link:hover {
+  color: #ffffff !important;
+  background: #4a372d;
+}
+
+
+/* ACTIVE LINK */
+
+.artify-navbar .nav-link.active {
+  color: #ffffff !important;
+  background: #4a372d;
+}
+
+
+/* RIGHT SIDE LINKS */
+
+.artify-navbar .navbar-right {
+  margin-left: auto;
+}
+
+
+/* TOGGLER */
+
+.artify-navbar .navbar-toggler {
+  border: 1px solid #bda28e;
+  padding: 6px 9px;
+}
+
+.artify-navbar .navbar-toggler:focus {
+  box-shadow: 0 0 0 2px rgba(189, 162, 142, 0.3);
+}
+
+
+/* MOBILE */
+
+@media (max-width: 991px) {
+
+  .artify-navbar {
+    padding: 13px 20px;
+  }
+
+  .artify-navbar .navbar-nav {
+    margin-top: 12px;
+  }
+
+  .artify-navbar .nav-link {
+    margin: 3px 0;
+    padding: 10px 12px !important;
+  }
+
+  .artify-navbar .navbar-right {
+    margin-left: 0;
+  }
+}
+
+
+/* SMALL MOBILE */
+
+@media (max-width: 500px) {
+
+  .artify-navbar {
+    padding: 12px 15px;
+  }
+
+  .artify-navbar .navbar-brand {
+    font-size: 22px;
+  }
+
+}
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}

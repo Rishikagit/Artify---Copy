@@ -1,0 +1,200 @@
+/* ============================= */
+/* ADMIN SECTION PAGE */
+/* ============================= */
+
+.admin-section-page {
+  min-height: 80vh;
+  padding: 50px 20px;
+  background-color: #f8f5f0;
+}
+
+
+/* Main Card */
+
+.admin-section-card {
+  max-width: 700px;
+  margin: auto;
+  background-color: white;
+  padding: 45px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+
+/* Icon */
+
+.admin-section-icon {
+  font-size: 45px;
+  margin-bottom: 10px;
+}
+
+
+/* Heading */
+
+.admin-section-card h1,
+.admin-users-container h1 {
+  color: #8b4513;
+  margin-bottom: 10px;
+}
+
+
+/* Paragraph */
+
+.admin-section-card p,
+.admin-users-container p {
+  color: #666;
+  line-height: 1.6;
+}
+
+
+/* Buttons */
+
+.admin-section-actions {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.admin-section-actions button,
+.admin-section-header button {
+  padding: 11px 20px;
+  border: none;
+  border-radius: 8px;
+  background-color: #8b4513;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.admin-section-actions button:hover,
+.admin-section-header button:hover {
+  background-color: #6f350f;
+}
+
+
+/* Back Button */
+
+.admin-section-actions .back-btn,
+.back-btn {
+  background-color: #777;
+}
+
+.admin-section-actions .back-btn:hover,
+.back-btn:hover {
+  background-color: #555;
+}
+
+
+/* ============================= */
+/* USERS PAGE */
+/* ============================= */
+
+.admin-users-container {
+  max-width: 1100px;
+  margin: auto;
+}
+
+.admin-section-header {
+  background-color: white;
+  padding: 30px;
+  border-radius: 15px;
+  margin-bottom: 25px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.admin-section-header h1 {
+  margin: 5px 0;
+}
+
+
+/* Empty State */
+
+.empty-admin-section {
+  background-color: white;
+  padding: 50px;
+  text-align: center;
+  border-radius: 15px;
+}
+
+
+/* Users Table */
+
+.users-table-wrapper {
+  background-color: white;
+  border-radius: 15px;
+  overflow-x: auto;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.users-table th,
+.users-table td {
+  padding: 15px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+.users-table th {
+  background-color: #8b4513;
+  color: white;
+}
+
+.users-table tr:last-child td {
+  border-bottom: none;
+}
+
+
+/* User Role */
+
+.user-role {
+  padding: 5px 12px;
+  border-radius: 15px;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.user-role.user {
+  background-color: #e8f4ff;
+  color: #1769aa;
+}
+
+.user-role.admin {
+  background-color: #fff0d9;
+  color: #8b4513;
+}
+
+
+/* Responsive */
+
+@media (max-width: 700px) {
+
+  .admin-section-card {
+    padding: 30px 20px;
+  }
+
+  .admin-section-header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .users-table th,
+  .users-table td {
+    padding: 10px;
+    font-size: 13px;
+  }
+
+}
