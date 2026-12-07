@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import users from "../data/users";
 import "./Register.css";
 
 function RegisterUser() {
@@ -17,6 +16,7 @@ function RegisterUser() {
   });
 
   const [errors, setErrors] = useState({});
+  const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -33,8 +33,10 @@ function RegisterUser() {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (loading) return;
 
     const newErrors = {};
 
@@ -44,12 +46,14 @@ function RegisterUser() {
     const cleanPhone = formData.phone.trim();
     const cleanCity = formData.city.trim();
 
+    // NAME VALIDATION
     if (!cleanName) {
       newErrors.name = "Full name is required";
     } else if (cleanName.length < 3) {
       newErrors.name = "Name must be at least 3 characters";
     }
 
+    // USERNAME VALIDATION
     if (!cleanUsername) {
       newErrors.username = "Username is required";
     } else if (cleanUsername.length < 3) {
@@ -60,12 +64,14 @@ function RegisterUser() {
         "Username can contain letters, numbers and _ only";
     }
 
+    // EMAIL VALIDATION
     if (!cleanEmail) {
       newErrors.email = "Email is required";
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
       newErrors.email = "Please enter a valid email address";
     }
 
+    // PHONE VALIDATION
     if (!cleanPhone) {
       newErrors.phone = "Phone number is required";
     } else if (!/^[6-9][0-9]{9}$/.test(cleanPhone)) {
@@ -73,12 +79,14 @@ function RegisterUser() {
         "Enter a valid 10-digit Indian mobile number";
     }
 
+    // CITY VALIDATION
     if (!cleanCity) {
       newErrors.city = "City is required";
     } else if (cleanCity.length < 2) {
       newErrors.city = "Please enter a valid city";
     }
 
+    // PASSWORD VALIDATION
     if (!formData.password) {
       newErrors.password = "Password is required";
     } else if (formData.password.length < 8) {
@@ -98,6 +106,7 @@ function RegisterUser() {
         "Password must contain a special character";
     }
 
+    // CONFIRM PASSWORD VALIDATION
     if (!formData.confirmPassword) {
       newErrors.confirmPassword =
         "Please confirm your password";
@@ -113,66 +122,74 @@ function RegisterUser() {
       return;
     }
 
-    const savedUsers =
-      JSON.parse(localStorage.getItem("users")) || [];
+    // BACKEND CONNECTION
+    try {
+      setLoading(true);
+      setErrors({});
 
-    const allUsers = [...users, ...savedUsers];
+      const response = await fetch(
+        "http://localhost:8080/api/auth/register",
+        {
+          method: "POST",
 
-    const existingEmail = allUsers.find(
-      (user) =>
-        user.email &&
-        user.email.toLowerCase() === cleanEmail
-    );
+          headers: {
+            "Content-Type": "application/json",
+          },
 
-    if (existingEmail) {
-      setErrors({
-        email: "This email is already registered",
+          body: JSON.stringify({
+            name: cleanName,
+            username: cleanUsername,
+            email: cleanEmail,
+            phoneNumber: cleanPhone,
+            city: cleanCity,
+            password: formData.password,
+          }),
+        }
+      );
+
+      // DUPLICATE EMAIL OR USERNAME
+      if (response.status === 409) {
+        setErrors({
+          register: "Email or username already registered",
+        });
+        return;
+      }
+
+      // INVALID DETAILS
+      if (response.status === 400) {
+        setErrors({
+          register: "Please enter valid registration details",
+        });
+        return;
+      }
+
+      // REGISTRATION FAILED
+      if (!response.ok) {
+        setErrors({
+          register: "Registration failed. Please try again.",
+        });
+        return;
+      }
+
+      // REGISTRATION SUCCESSFUL
+      navigate("/login", {
+        state: {
+          message:
+            "Registration successful! Please login to continue.",
+        },
       });
-      return;
-    }
 
-    const existingUsername = allUsers.find(
-      (user) =>
-        user.username &&
-        user.username.toLowerCase() ===
-          cleanUsername.toLowerCase()
-    );
+    } catch (error) {
+      console.error("Registration error:", error);
 
-    if (existingUsername) {
       setErrors({
-        username: "This username is already taken",
+        register:
+          "Backend connection failed. Please check your server.",
       });
-      return;
+
+    } finally {
+      setLoading(false);
     }
-
-    // NEW ACCOUNT IS ALWAYS A USER
-    const newUser = {
-      id: Date.now(),
-      name: cleanName,
-      username: cleanUsername,
-      email: cleanEmail,
-      phone: cleanPhone,
-      city: cleanCity,
-      password: formData.password,
-      role: "user",
-    };
-
-    const updatedUsers = [
-      ...savedUsers,
-      newUser,
-    ];
-
-    localStorage.setItem(
-      "users",
-      JSON.stringify(updatedUsers)
-    );
-
-    navigate("/login", {
-      state: {
-        message:
-          "Registration successful! Please login to continue.",
-      },
-    });
   };
 
   return (
@@ -197,7 +214,9 @@ function RegisterUser() {
       <div className="register-card">
 
         <div className="register-art-section">
+
           <div className="register-art-image"></div>
+
           <div className="register-art-overlay"></div>
 
           <div className="register-art-content">
@@ -210,9 +229,7 @@ function RegisterUser() {
               WELCOME TO ARTIFY
             </span>
 
-            <h1>
-              Artify
-            </h1>
+            <h1>Artify</h1>
 
             <h2>
               Discover art.
@@ -243,9 +260,7 @@ function RegisterUser() {
               CREATE YOUR ACCOUNT
             </span>
 
-            <h2>
-              Join Artify
-            </h2>
+            <h2>Join Artify</h2>
 
             <p>
               Tell us a little about yourself
@@ -258,11 +273,11 @@ function RegisterUser() {
 
             <div className="register-two-columns">
 
+              {/* FULL NAME */}
+
               <div className="register-field">
 
-                <label>
-                  Full Name
-                </label>
+                <label>Full Name</label>
 
                 <div className="register-input">
 
@@ -274,6 +289,7 @@ function RegisterUser() {
                     placeholder="Your full name"
                     value={formData.name}
                     onChange={handleChange}
+                    maxLength={100}
                   />
 
                 </div>
@@ -286,11 +302,11 @@ function RegisterUser() {
 
               </div>
 
+              {/* USERNAME */}
+
               <div className="register-field">
 
-                <label>
-                  Username
-                </label>
+                <label>Username</label>
 
                 <div className="register-input">
 
@@ -302,6 +318,7 @@ function RegisterUser() {
                     placeholder="Choose username"
                     value={formData.username}
                     onChange={handleChange}
+                    maxLength={50}
                   />
 
                 </div>
@@ -316,11 +333,11 @@ function RegisterUser() {
 
             </div>
 
+            {/* EMAIL */}
+
             <div className="register-field">
 
-              <label>
-                Email Address
-              </label>
+              <label>Email Address</label>
 
               <div className="register-input">
 
@@ -332,6 +349,7 @@ function RegisterUser() {
                   placeholder="Enter your Gmail"
                   value={formData.email}
                   onChange={handleChange}
+                  maxLength={150}
                 />
 
               </div>
@@ -346,11 +364,11 @@ function RegisterUser() {
 
             <div className="register-two-columns">
 
+              {/* PHONE NUMBER */}
+
               <div className="register-field">
 
-                <label>
-                  Phone Number
-                </label>
+                <label>Phone Number</label>
 
                 <div className="register-input">
 
@@ -360,7 +378,7 @@ function RegisterUser() {
                     type="tel"
                     name="phone"
                     placeholder="10-digit number"
-                    maxLength="10"
+                    maxLength={10}
                     value={formData.phone}
                     onChange={handleChange}
                   />
@@ -375,11 +393,11 @@ function RegisterUser() {
 
               </div>
 
+              {/* CITY */}
+
               <div className="register-field">
 
-                <label>
-                  City
-                </label>
+                <label>City</label>
 
                 <div className="register-input">
 
@@ -391,6 +409,7 @@ function RegisterUser() {
                     placeholder="Your city"
                     value={formData.city}
                     onChange={handleChange}
+                    maxLength={100}
                   />
 
                 </div>
@@ -405,11 +424,11 @@ function RegisterUser() {
 
             </div>
 
+            {/* PASSWORD */}
+
             <div className="register-field">
 
-              <label>
-                Password
-              </label>
+              <label>Password</label>
 
               <div className="register-input">
 
@@ -433,11 +452,11 @@ function RegisterUser() {
 
             </div>
 
+            {/* CONFIRM PASSWORD */}
+
             <div className="register-field">
 
-              <label>
-                Confirm Password
-              </label>
+              <label>Confirm Password</label>
 
               <div className="register-input">
 
@@ -472,12 +491,26 @@ function RegisterUser() {
 
             </div>
 
+            {/* BACKEND ERROR MESSAGE */}
+
+            {errors.register && (
+              <p className="register-error">
+                {errors.register}
+              </p>
+            )}
+
+            {/* REGISTER BUTTON */}
+
             <button
               type="submit"
               className="register-button"
+              disabled={loading}
             >
+
               <span>
-                Create My Account
+                {loading
+                  ? "Creating Account..."
+                  : "Create My Account"}
               </span>
 
               <span className="register-arrow">

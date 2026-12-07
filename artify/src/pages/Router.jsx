@@ -1,9 +1,5 @@
-
-
-
-
 import React from "react";
-import { createBrowserRouter } from "react-router-dom";
+import { createBrowserRouter, Navigate } from "react-router-dom";
 
 import Layout from "../components/Layout";
 import ProtectedRoute from "../components/ProtectedRoute";
@@ -44,196 +40,166 @@ import AdminRequests from "./AdminRequests";
 import Unauthorized from "./Unauthorized";
 
 const router = createBrowserRouter([
+
+  /* DEFAULT LOGIN PAGE */
+
   {
     path: "/",
-    element: <Layout />,
+    element: <Navigate to="/login" replace />,
+  },
+
+  /* LOGIN */
+
+  {
+    path: "/login",
+    element: <Login />,
+  },
+
+  /* REGISTER */
+
+  {
+    path: "/register",
+    element: <RegisterUser />,
+  },
+
+  /* USER PAGES */
+
+  {
+    element: (
+      <ProtectedRoute allowedRole="user">
+        <Layout />
+      </ProtectedRoute>
+    ),
 
     children: [
 
-      /* =========================
-         PUBLIC PAGES
-      ========================= */
-
       {
-        index: true,
+        path: "/home",
         element: <Home />,
       },
 
       {
-        path: "artists",
+        path: "/artists",
         element: <Artists />,
       },
 
       {
-        path: "products",
+        path: "/products",
         element: <Products />,
       },
 
       {
-        path: "product/:id",
+        path: "/product/:id",
         element: <ProductDetails />,
       },
 
       {
-        path: "why-artify",
+        path: "/why-artify",
         element: <Why />,
       },
 
-      /* =========================
-         LOGIN
-      ========================= */
-
       {
-        path: "login",
-        element: <Login />,
-      },
-
-      /* =========================
-         USER REGISTRATION ONLY
-      ========================= */
-
-      {
-        path: "register",
-        element: <RegisterUser />,
-      },
-
-      /* =========================
-         PROTECTED USER + ADMIN
-      ========================= */
-
-      {
-        path: "contact",
-        element: (
-          <ProtectedRoute>
-            <Contact />
-          </ProtectedRoute>
-        ),
+        path: "/contact",
+        element: <Contact />,
       },
 
       {
-        path: "cart",
-        element: (
-          <ProtectedRoute>
-            <Cart />
-          </ProtectedRoute>
-        ),
+        path: "/cart",
+        element: <Cart />,
       },
 
       {
-        path: "wishlist",
-        element: (
-          <ProtectedRoute>
-            <Wishlist />
-          </ProtectedRoute>
-        ),
+        path: "/wishlist",
+        element: <Wishlist />,
       },
 
       {
-        path: "payment",
-        element: (
-          <ProtectedRoute>
-            <Payment />
-          </ProtectedRoute>
-        ),
+        path: "/payment",
+        element: <Payment />,
       },
 
       {
-        path: "order-success",
-        element: (
-          <ProtectedRoute>
-            <OrderSuccess />
-          </ProtectedRoute>
-        ),
+        path: "/order-success",
+        element: <OrderSuccess />,
       },
-
-      /* =========================
-         USER DASHBOARD
-      ========================= */
 
       {
-        path: "user-dashboard",
-        element: (
-          <ProtectedRoute allowedRole="user">
-            <UserDashboard />
-          </ProtectedRoute>
-        ),
+        path: "/user-dashboard",
+        element: <UserDashboard />,
       },
 
-      /* =========================
-         ADMIN DASHBOARD
-      ========================= */
-
-      {
-        path: "admin-dashboard",
-        element: (
-          <ProtectedRoute allowedRole="admin">
-            <AdminDashboard />
-          </ProtectedRoute>
-        ),
-      },
-
-      /* =========================
-         ADMIN ARTEFACTS
-      ========================= */
-
-      {
-        path: "admin-artefacts",
-        element: (
-          <ProtectedRoute allowedRole="admin">
-            <AdminArtefacts />
-          </ProtectedRoute>
-        ),
-      },
-
-      /* =========================
-         ADMIN BOOKINGS
-      ========================= */
-
-      {
-        path: "admin-bookings",
-        element: (
-          <ProtectedRoute allowedRole="admin">
-            <AdminBookings />
-          </ProtectedRoute>
-        ),
-      },
-
-      /* =========================
-         ADMIN USERS
-      ========================= */
-
-      {
-        path: "admin-users",
-        element: (
-          <ProtectedRoute allowedRole="admin">
-            <AdminUsers />
-          </ProtectedRoute>
-        ),
-      },
-
-      /* =========================
-         ADMIN PRODUCT REQUESTS
-      ========================= */
-
-      {
-        path: "admin-requests",
-        element: (
-          <ProtectedRoute allowedRole="admin">
-            <AdminRequests />
-          </ProtectedRoute>
-        ),
-      },
-
-      /* =========================
-         UNAUTHORIZED
-      ========================= */
-
-      {
-        path: "unauthorized",
-        element: <Unauthorized />,
-      },
     ],
   },
+
+  /* ADMIN DASHBOARD */
+
+  {
+    path: "/admin-dashboard",
+    element: (
+      <ProtectedRoute allowedRole="admin">
+        <AdminDashboard />
+      </ProtectedRoute>
+    ),
+  },
+
+  /* ADMIN ARTEFACTS */
+
+  {
+    path: "/admin-artefacts",
+    element: (
+      <ProtectedRoute allowedRole="admin">
+        <AdminArtefacts />
+      </ProtectedRoute>
+    ),
+  },
+
+  /* ADMIN BOOKINGS */
+
+  {
+    path: "/admin-bookings",
+    element: (
+      <ProtectedRoute allowedRole="admin">
+        <AdminBookings />
+      </ProtectedRoute>
+    ),
+  },
+
+  /* ADMIN USERS */
+
+  {
+    path: "/admin-users",
+    element: (
+      <ProtectedRoute allowedRole="admin">
+        <AdminUsers />
+      </ProtectedRoute>
+    ),
+  },
+
+  /* ADMIN REQUESTS */
+
+  {
+    path: "/admin-requests",
+    element: (
+      <ProtectedRoute allowedRole="admin">
+        <AdminRequests />
+      </ProtectedRoute>
+    ),
+  },
+
+  /* UNAUTHORIZED */
+
+  {
+    path: "/unauthorized",
+    element: <Unauthorized />,
+  },
+
+  /* INVALID URL */
+
+  {
+    path: "*",
+    element: <Navigate to="/login" replace />,
+  },
+
 ]);
 
 export default router;

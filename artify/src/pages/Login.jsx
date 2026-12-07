@@ -1,64 +1,33 @@
-
-
-
-
 import React, { useState } from "react";
-
 import { useLocation, useNavigate } from "react-router-dom";
-
-import users from "../data/users";
-
+import { setApiCredentials } from "../services/api";
 import "./Login.css";
 
 function Login() {
 
   const navigate = useNavigate();
-
   const location = useLocation();
 
-  const [register, setRegister] = useState(false);
-
-  const [name, setName] = useState("");
-
   const [email, setEmail] = useState("");
-
   const [password, setPassword] = useState("");
-
-  const [confirm, setConfirm] = useState("");
-
   const [errors, setErrors] = useState({});
+  const [loading, setLoading] = useState(false);
 
+  // LOGIN FUNCTION
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
 
     e.preventDefault();
+
+    if (loading) return;
 
     const newErrors = {};
 
     const cleanEmail = email.trim().toLowerCase();
 
+    // EMAIL VALIDATION
 
-    /* =========================
-       NAME VALIDATION
-    ========================= */
-
-    if (register && name.trim() === "") {
-
-      newErrors.name = "Please enter your name";
-
-    } else if (register && name.trim().length < 3) {
-
-      newErrors.name =
-        "Name must be at least 3 characters";
-
-    }
-
-
-    /* =========================
-       EMAIL VALIDATION
-    ========================= */
-
-    if (cleanEmail === "") {
+    if (!cleanEmail) {
 
       newErrors.email = "Please enter your email";
 
@@ -66,312 +35,172 @@ function Login() {
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)
     ) {
 
-      newErrors.email =
-        "Please enter a valid email address";
+      newErrors.email = "Please enter a valid email address";
 
     }
 
+    // PASSWORD VALIDATION
 
-    /* =========================
-       PASSWORD VALIDATION
-    ========================= */
+    if (!password) {
 
-    if (password === "") {
-
-      newErrors.password =
-        "Please enter your password";
-
-    } else if (password.length < 8) {
-
-      newErrors.password =
-        "Password must be at least 8 characters";
-
-    } else if (!/[A-Z]/.test(password)) {
-
-      newErrors.password =
-        "Password must contain one uppercase letter";
-
-    } else if (!/[a-z]/.test(password)) {
-
-      newErrors.password =
-        "Password must contain one lowercase letter";
-
-    } else if (!/[0-9]/.test(password)) {
-
-      newErrors.password =
-        "Password must contain one number";
-
-    } else if (!/[!@#$%^&*]/.test(password)) {
-
-      newErrors.password =
-        "Password must contain one special character";
+      newErrors.password = "Please enter your password";
 
     }
 
-
-    /* =========================
-       CONFIRM PASSWORD
-    ========================= */
-
-    if (register && confirm === "") {
-
-      newErrors.confirm =
-        "Please confirm your password";
-
-    } else if (register && password !== confirm) {
-
-      newErrors.confirm =
-        "Passwords do not match";
-
-    }
-
-
-    /* =========================
-       SHOW VALIDATION ERRORS
-    ========================= */
+    // SHOW ERRORS
 
     if (Object.keys(newErrors).length > 0) {
 
       setErrors(newErrors);
-
       return;
 
     }
 
+    // BACKEND CONNECTION
 
-    /* =========================
-       GET USERS
-    ========================= */
+    try {
 
-    const storedUsers =
-      JSON.parse(localStorage.getItem("users")) || [...users];
+      setLoading(true);
+      setErrors({});
 
+      const response = await fetch(
+        "http://localhost:8080/api/auth/login",
+        {
+          method: "POST",
 
-    /* =========================
-       REGISTER
-    ========================= */
+          headers: {
+            "Content-Type": "application/json",
+          },
 
-    if (register) {
-
-      const alreadyExists = storedUsers.some(
-
-        (user) =>
-          user.email.toLowerCase() === cleanEmail
-
+          body: JSON.stringify({
+            email: cleanEmail,
+            password: password,
+          }),
+        }
       );
 
+      // INVALID LOGIN
 
-      if (alreadyExists) {
+      if (response.status === 401) {
 
         setErrors({
-
-          email: "Email is already registered",
-
+          login: "Invalid email or password ❌",
         });
 
         return;
 
       }
 
+      if (!response.ok) {
 
-      /* USER REGISTRATION ONLY */
+        setErrors({
+          login: "Login failed. Please try again.",
+        });
 
-      const newUser = {
+        return;
 
-        id: Date.now(),
+      }
 
-        name: name.trim(),
+      const user = await response.json();
 
-        email: cleanEmail,
+      const role = String(user.role || "").toLowerCase();
 
-        password: password,
+      if (role !== "admin" && role !== "user") {
 
-        role: "user",
+        setErrors({
+          login: "Invalid user role",
+        });
 
+        return;
+
+      }
+
+      // SET BACKEND AUTHENTICATION
+
+      setApiCredentials(cleanEmail, password);
+
+      // SAVE LOGIN DETAILS
+
+      const loggedInUser = {
+        id: user.userId,
+        userId: user.userId,
+        name: user.name,
+        username: user.username,
+        email: user.email,
+        role: role,
       };
 
-
-      storedUsers.push(newUser);
-
-
       localStorage.setItem(
-
-        "users",
-
-        JSON.stringify(storedUsers)
-
-      );
-
-
-      localStorage.setItem(
-
         "loggedInUser",
-
-        JSON.stringify(newUser)
-
+        JSON.stringify(loggedInUser)
       );
-
 
       localStorage.setItem(
-
         "isLoggedIn",
-
         "true"
-
       );
 
+      // ADMIN LOGIN
 
-      navigate("/user-dashboard");
+      if (role === "admin") {
 
-      return;
+        navigate("/admin-dashboard", {
+          replace: true,
+        });
 
-    }
+      } else {
 
+        // USER LOGIN
 
-    /* =========================
-       LOGIN
-    ========================= */
+        navigate("/user-dashboard", {
+          replace: true,
+        });
 
-    const foundUser = storedUsers.find(
+      }
 
-      (user) =>
-        user.email.toLowerCase() === cleanEmail &&
-        user.password === password
+    } catch (error) {
 
-    );
-
-
-    /* =========================
-       INVALID LOGIN
-    ========================= */
-
-    if (!foundUser) {
+      console.error("Login error:", error);
 
       setErrors({
-
-        login: "Invalid email or password ❌",
-
+        login: "Backend connection failed. Please check your server.",
       });
 
-      return;
+    } finally {
 
-    }
-
-
-    /* =========================
-       SAVE LOGIN
-    ========================= */
-
-    localStorage.setItem(
-
-      "loggedInUser",
-
-      JSON.stringify(foundUser)
-
-    );
-
-
-    localStorage.setItem(
-
-      "isLoggedIn",
-
-      "true"
-
-    );
-
-
-    /* =========================
-       ADMIN LOGIN
-    ========================= */
-
-    if (foundUser.role === "admin") {
-
-      navigate("/admin-dashboard");
-
-      return;
-
-    }
-
-
-    /* =========================
-       USER LOGIN
-    ========================= */
-
-    if (location.state?.from) {
-
-      navigate(location.state.from);
-
-    } else {
-
-      navigate("/user-dashboard");
+      setLoading(false);
 
     }
 
   };
-
-
-  /* =========================
-     SWITCH LOGIN / REGISTER
-  ========================= */
-
-  const switchMode = () => {
-
-    setRegister(!register);
-
-    setName("");
-
-    setEmail("");
-
-    setPassword("");
-
-    setConfirm("");
-
-    setErrors({});
-
-  };
-
 
   return (
 
     <div className="artify-login-page">
 
-      {/* Decorative floating elements */}
+      {/* DECORATIONS */}
 
       <div className="floating-decoration decoration-one">
-
         ✨
-
       </div>
 
       <div className="floating-decoration decoration-two">
-
         🧶
-
       </div>
 
       <div className="floating-decoration decoration-three">
-
         🎨
-
       </div>
 
       <div className="floating-decoration decoration-four">
-
         🪴
-
       </div>
 
-
-      {/* =========================
-          MAIN LOGIN CARD
-      ========================= */}
+      {/* MAIN LOGIN CARD */}
 
       <div className="artify-login-card">
 
-
-        {/* =========================
-            LEFT ART SECTION
-        ========================= */}
+        {/* LEFT SECTION */}
 
         <div className="login-art-section">
 
@@ -382,96 +211,58 @@ function Login() {
           <div className="login-art-content">
 
             <div className="artify-logo-circle">
-
               🎨
-
             </div>
 
             <span className="artify-mini-title">
-
               WELCOME TO
-
             </span>
 
-            <h1>
-
-              Artify
-
-            </h1>
+            <h1>Artify</h1>
 
             <h2>
-
               Where every creation
-
               <br />
-
               tells a story.
-
             </h2>
 
             <p>
-
               Explore handmade creations,
-
               connect with talented artists,
-
               and celebrate creativity.
-
             </p>
 
             <div className="artify-divider"></div>
 
             <span className="artify-love">
-
               Handmade with Love ✨
-
             </span>
 
           </div>
 
         </div>
 
-
-        {/* =========================
-            RIGHT FORM SECTION
-        ========================= */}
+        {/* RIGHT SECTION */}
 
         <div className="login-form-section">
 
           <div className="login-heading">
 
             <span className="login-eyebrow">
-
               ARTIFY COMMUNITY
-
             </span>
 
-            <h2>
-
-              {register
-
-                ? "Create your account"
-
-                : "Welcome back"}
-
-            </h2>
+            <h2>Welcome back</h2>
 
             <p>
-
-              {register
-
-                ? "Join our creative community and showcase your world."
-
-                : "Sign in to continue your creative journey."}
-
+              Sign in to continue your creative journey.
             </p>
 
           </div>
 
+          {/* REGISTRATION SUCCESS MESSAGE */}
 
-          {/* LOGIN MESSAGE */}
-
-          {location.state?.message && !register && (
+          {location.state?.message && (
 
             <div className="login-message">
 
@@ -480,7 +271,6 @@ function Login() {
             </div>
 
           )}
-
 
           {/* LOGIN ERROR */}
 
@@ -494,109 +284,40 @@ function Login() {
 
           )}
 
+          {/* LOGIN FORM */}
 
-          <form onSubmit={handleSubmit}>
+          <form
+            onSubmit={handleSubmit}
+            autoComplete="off"
+          >
 
-
-            {/* =========================
-                NAME
-            ========================= */}
-
-            {register && (
-
-              <div className="artify-field">
-
-                <label>
-
-                  Full Name
-
-                </label>
-
-                <div className="artify-input">
-
-                  <span>👤</span>
-
-                  <input
-
-                    type="text"
-
-                    placeholder="Enter your full name"
-
-                    value={name}
-
-                    onChange={(e) => {
-
-                      setName(e.target.value);
-
-                      setErrors({
-
-                        ...errors,
-
-                        name: "",
-
-                      });
-
-                    }}
-
-                  />
-
-                </div>
-
-                {errors.name && (
-
-                  <small>
-
-                    {errors.name}
-
-                  </small>
-
-                )}
-
-              </div>
-
-            )}
-
-
-            {/* =========================
-                EMAIL
-            ========================= */}
+            {/* EMAIL */}
 
             <div className="artify-field">
 
-              <label>
-
-                Email Address
-
-              </label>
+              <label>Email Address</label>
 
               <div className="artify-input">
 
                 <span>✉️</span>
 
                 <input
-
                   type="email"
-
+                  name="artify-login-email"
                   placeholder="Enter your email"
-
+                  autoComplete="off"
                   value={email}
-
                   onChange={(e) => {
 
                     setEmail(e.target.value);
 
                     setErrors({
-
                       ...errors,
-
                       email: "",
-
                       login: "",
-
                     });
 
                   }}
-
                 />
 
               </div>
@@ -604,56 +325,40 @@ function Login() {
               {errors.email && (
 
                 <small>
-
                   {errors.email}
-
                 </small>
 
               )}
 
             </div>
 
-
-            {/* =========================
-                PASSWORD
-            ========================= */}
+            {/* PASSWORD */}
 
             <div className="artify-field">
 
-              <label>
-
-                Password
-
-              </label>
+              <label>Password</label>
 
               <div className="artify-input">
 
                 <span>🔐</span>
 
                 <input
-
                   type="password"
-
+                  name="artify-login-password"
                   placeholder="Enter your password"
-
+                  autoComplete="off"
                   value={password}
-
                   onChange={(e) => {
 
                     setPassword(e.target.value);
 
                     setErrors({
-
                       ...errors,
-
                       password: "",
-
                       login: "",
-
                     });
 
                   }}
-
                 />
 
               </div>
@@ -661,142 +366,55 @@ function Login() {
               {errors.password && (
 
                 <small>
-
                   {errors.password}
-
                 </small>
 
               )}
 
             </div>
 
-
-            {/* =========================
-                CONFIRM PASSWORD
-            ========================= */}
-
-            {register && (
-
-              <div className="artify-field">
-
-                <label>
-
-                  Confirm Password
-
-                </label>
-
-                <div className="artify-input">
-
-                  <span>🔑</span>
-
-                  <input
-
-                    type="password"
-
-                    placeholder="Confirm your password"
-
-                    value={confirm}
-
-                    onChange={(e) => {
-
-                      setConfirm(e.target.value);
-
-                      setErrors({
-
-                        ...errors,
-
-                        confirm: "",
-
-                      });
-
-                    }}
-
-                  />
-
-                </div>
-
-                {errors.confirm && (
-
-                  <small>
-
-                    {errors.confirm}
-
-                  </small>
-
-                )}
-
-              </div>
-
-            )}
-
-
-            {/* =========================
-                SUBMIT
-            ========================= */}
+            {/* LOGIN BUTTON */}
 
             <button
-
               type="submit"
-
               className="artify-login-button"
-
+              disabled={loading}
             >
 
               <span>
 
-                {register
-
-                  ? "Create Account"
-
+                {loading
+                  ? "Logging in..."
                   : "Login to Artify"}
 
               </span>
 
               <span className="button-arrow">
-
                 →
-
               </span>
 
             </button>
 
           </form>
 
-
-          {/* =========================
-              SWITCH
-          ========================= */}
+          {/* REGISTER LINK */}
 
           <div className="login-switch">
 
             <span>
-
-              {register
-
-                ? "Already part of Artify?"
-
-                : "New to Artify?"}
-
+              New to Artify?
             </span>
 
             <button
-
               type="button"
-
-              onClick={switchMode}
-
+              onClick={() => navigate("/register")}
             >
 
-              {register
-
-                ? "Login"
-
-                : "Create an account"}
+              Create an account
 
             </button>
 
           </div>
-
 
           <div className="login-footer-text">
 
@@ -815,4 +433,3 @@ function Login() {
 }
 
 export default Login;
-
